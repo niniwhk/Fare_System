@@ -11,9 +11,14 @@ def get_plate_number(self):
   return self.__plate_number
 def set_plate_number(self, plate_number):
   self.__plate_number = plate_number
-# TODO (Part 2): write get_capacity() and set_capacity(capacity).
-# set_capacity only accepts a whole number greater than 0.
-# Otherwise, print "Invalid capacity." and keep the old value.
+def get_capacity(self):
+    return self.__capacity
+
+def set_capacity(self, new_capacity):
+    if new_capacity > 0:
+        self.__capacity = new_capacity
+    else:
+        raise ValueError("Capacity must be greater than zero.")
 @abstractmethod
 def compute_fare(self, distance_km):
   pass
