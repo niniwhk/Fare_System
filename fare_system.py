@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: (write your full names here)
+# Authors:Harlyn Kate B. Sales
 # Section: (write your section here)
 from abc import ABC, abstractmethod
 class Vehicle(ABC):
@@ -7,24 +7,44 @@ class Vehicle(ABC):
   def __init__(self, plate_number, capacity):
     self.__plate_number = plate_number
     self.__capacity = capacity
-def get_plate_number(self):
-  return self.__plate_number
-def set_plate_number(self, plate_number):
-  self.__plate_number = plate_number
-def get_capacity(self):
+  def get_plate_number(self):
+    return self.__plate_number
+  def set_plate_number(self, plate_number):
+    self.__plate_number = plate_number
+  def get_capacity(self):
     return self.__capacity
 
-def set_capacity(self, new_capacity):
+  def set_capacity(self, new_capacity):
     if new_capacity > 0:
         self.__capacity = new_capacity
     else:
         raise ValueError("Capacity must be greater than zero.")
-@abstractmethod
-def compute_fare(self, distance_km):
-  pass
-@abstractmethod
-def describe(self):
-  pass
+  @abstractmethod
+  def compute_fare(self, distance_km):
+    pass
+  @abstractmethod
+  def describe(self):
+    pass
 # ===== Jeepney class (Developer A) =====
 # ===== Tricycle class (Developer B) =====
+class Tricycle(Vehicle):
+    def __init__(self, plate_number, capacity, barangay):
+        super().__init__(plate_number, capacity)
+        self.__barangay = barangay
+
+    def get_barangay(self):
+        return self.__barangay
+
+    def set_barangay(self, barangay):
+        self.__barangay = barangay
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 2:
+            return 20.00
+        else:
+            return 20.00 + (distance_km - 2) * 5.00
+
+    def describe(self):
+        return f"Tricycle {self.get_plate_number()} | Barangay: {self.get_barangay()} | Seats: {self.get_capacity()}"
+
 # ===== Test code (Part 6 only) =====
